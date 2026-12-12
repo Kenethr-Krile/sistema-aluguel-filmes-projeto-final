@@ -1,0 +1,12 @@
+
+void removerFilme() {
+
+    Scanner read = new Scanner(System.in);
+
+    System.out.println("\n========== REMOVER FILME ==========");
+
+    System.out.print("Informe o codigo do filme que deseja remover: ");
+    String codigoRemover = Safely.getLine(read);
+
+    ArquivoFuncao.remover("filmes.txt", codigoRemover);
+}
