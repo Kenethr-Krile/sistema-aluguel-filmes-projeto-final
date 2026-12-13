@@ -6,11 +6,20 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.Scanner;
 
 public class ListaFuncao {
 
-    public static void listarLocacaoPorPeriodo(String dataInicioStr, String dataFimStr) {
-
+    public static void listarLocacaoPorPeriodo() {
+        Scanner read = new Scanner(System.in);
+        String dataInicioStr, dataFimStr;
+        
+        
+        System.out.printf("Informe a data de inicio da busca:");
+        dataInicioStr = Safely.getLine(read);
+        System.out.printf("Informe a data de fim da busca:");
+        dataFimStr = Safely.getLine(read);
+        
         System.out.println("\n RELATORIO DE LOCACOES POR PERIODO (" + dataInicioStr + " a " + dataFimStr + ")");
 
         String arquivo = "locacoes.txt";
@@ -167,8 +176,13 @@ public class ListaFuncao {
         }
     }
 
-    public static void listarLocacaoPorCliente(String cpfBusca) {
-
+    public static void listarLocacaoPorCliente() {
+        Scanner read = new Scanner(System.in);
+        String cpfBusca;
+        
+        System.out.printf("Informe o CPF do Cliente a ser buscado:");
+        cpfBusca = Safely.getLine(read);
+        
         System.out.println("\n LOCACOES DO CLIENTE (CPF: " + cpfBusca + ")");
 
         String arquivo = "locacoes.txt";

@@ -7,7 +7,7 @@ import java.time.LocalDate;
 
 public class CadastrarLocacao {
 
-    public static void main(String[] args) {
+    public static void cadastroLocacao(String[] args) {
 
         Scanner read = new Scanner(System.in);
 
