@@ -5,7 +5,7 @@ package projetofinalaluguel;
 import java.util.Scanner;
 import java.io.*;
 
-public class RemoverFilme {
+public class RemoverFilmes {
 
     public static void main(String[] args) {
 
