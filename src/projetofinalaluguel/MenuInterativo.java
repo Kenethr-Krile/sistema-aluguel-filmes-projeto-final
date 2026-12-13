@@ -1,8 +1,8 @@
-package jonasbrothers;
+package projetofinalaluguel;
 
 import java.util.Scanner;
 
-public class JonasBrothers {
+public class MenuInterativo{
 
     public static void main(String[] args) {
 
