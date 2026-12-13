@@ -1,8 +1,13 @@
 package projetofinalaluguel;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
 import java.util.Scanner;
 
-public class MenuInterativo{
+public class MenuInterativo {
 
     public static void main(String[] args) {
 
@@ -20,14 +25,44 @@ public class MenuInterativo{
     // =========================
 
     public static boolean login(Scanner read) {
+        Path arquivoCredenciais = Paths.get("credenciais.txt");
 
-        String loginRegistrado = "admin";
-        String senhaRegistrada = "1234";
+        String loginRegistrado = null;
+        String senhaRegistrada = null;
+
+        try {
+            if (!Files.exists(arquivoCredenciais)) {
+                System.out.println("\nArquivo de credenciais não encontrado: " + arquivoCredenciais.toAbsolutePath());
+                return false;
+            }
+
+            List<String> linhas = Files.readAllLines(arquivoCredenciais);
+            for (String linha : linhas) {
+                String limpa = linha.trim();
+                if (limpa.isEmpty() || limpa.startsWith("#")) {
+                    continue; // Ignora linhas vazias ou comentários
+                }
+
+                String[] partes = limpa.split(":", 2);
+                if (partes.length == 2) {
+                    loginRegistrado = partes[0].trim();
+                    senhaRegistrada = partes[1].trim();
+                    break;
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("\nErro ao ler o arquivo de credenciais: " + e.getMessage());
+            return false;
+        }
+
+        if (loginRegistrado == null || senhaRegistrada == null) {
+            System.out.println("\nFormato inválido no arquivo de credenciais. Use login:senha");
+            return false;
+        }
 
         int tentativas = 3;
 
         while (tentativas > 0) {
-
             System.out.println("\n===== LOGIN =====");
 
             System.out.print("Login: ");
@@ -36,22 +71,16 @@ public class MenuInterativo{
             System.out.print("Senha: ");
             String senha = read.nextLine();
 
-            if (login.equals(loginRegistrado)
-                    && senha.equals(senhaRegistrada)) {
-
+            if (login.equals(loginRegistrado) && senha.equals(senhaRegistrada)) {
                 System.out.println("\nLogin realizado com sucesso!");
                 return true;
-
             } else {
-
                 tentativas--;
 
                 System.out.println("\nLogin ou senha incorretos.");
 
                 if (tentativas > 0) {
-                    System.out.println(
-                            "Tentativas restantes: " + tentativas
-                    );
+                    System.out.println("Tentativas restantes: " + tentativas);
                 }
             }
         }
@@ -83,115 +112,86 @@ public class MenuInterativo{
             System.out.println("7 - Cadastrar locacao");
             System.out.println("8 - Buscar locacao por filme");
             System.out.println("9 - Buscar locacao por cliente");
-            System.out.println("10 - Listar todas as locações");
-            System.out.println("11 - Listar locações por período");
+            System.out.println("10 - Listar todas as locacoes");
+            System.out.println("11 - Listar locacoes por periodo");
             System.out.println("0 - Sair");
             System.out.println("==============================");
 
-            System.out.print("Escolha uma opção: ");
+            System.out.print("Escolha uma opcao: ");
 
             // Validação da entrada
             while (!read.hasNextInt()) {
-
-                System.out.println(
-                        "Opção inválida. Digite apenas números."
-                );
-
+                System.out.println("Opcao invalida. Digite apenas numeros.");
                 read.next();
-                System.out.print("Escolha uma opção: ");
+                System.out.print("Escolha uma opcao: ");
             }
 
             escolha = read.nextInt();
+            read.nextLine(); // Consome a quebra de linha pendente
 
             switch (escolha) {
 
                 case 1:
-                    System.out.println(
-                            "\n[ Cadastrar filme ]"
-                    );
+                    System.out.println("\n[ Cadastrar filme ]");
                     // Chamar função de cadastrar filme
                     break;
 
                 case 2:
-                    System.out.println(
-                            "\n[ Remover filme ]"
-                    );
-                    // Chamar função de remover filme
+                    System.out.println("\n[ Remover filme ]");
+                    RemoverFilmes.removerFilme();
                     break;
 
                 case 3:
-                    System.out.println(
-                            "\n[ Listar filmes ]"
-                    );
-                    // Chamar função de listar filmes
+                    System.out.println("\n[ Listar filmes ]");
+                    ListaFuncao.listarFilmes();
                     break;
 
                 case 4:
-                    System.out.println(
-                            "\n[ Cadastrar cliente ]"
-                    );
+                    System.out.println("\n[ Cadastrar cliente ]");
                     // Chamar função de cadastrar cliente
                     break;
 
                 case 5:
-                    System.out.println(
-                            "\n[ Listar clientes ]"
-                    );
-                    // Chamar função de listar clientes
+                    System.out.println("\n[ Listar clientes ]");
+                    ListaFuncao.listarClientes();
                     break;
 
                 case 6:
-                    System.out.println(
-                            "\n[ Simular locação ]"
-                    );
+                    System.out.println("\n[ Simular locação ]");
                     // Chamar função de simular locação
                     break;
 
                 case 7:
-                    System.out.println(
-                            "\n[ Cadastrar locação ]"
-                    );
+                    System.out.println("\n[ Cadastrar locação ]");
                     // Chamar função de cadastrar locação
                     break;
 
                 case 8:
-                    System.out.println(
-                            "\n[ Buscar locação por filme ]"
-                    );
+                    System.out.println("\n[ Buscar locação por filme ]");
                     // Chamar função de busca por filme
                     break;
 
                 case 9:
-                    System.out.println(
-                            "\n[ Buscar locação por cliente ]"
-                    );
-                    // Chamar função de busca por cliente
+                    System.out.println("\n[ Buscar locação por cliente ]");
+                    ListaFuncao.listarLocacaoPorCliente();
                     break;
 
                 case 10:
-                    System.out.println(
-                            "\n[ Listar todas as locações ]"
-                    );
-                    // Chamar função de listar todas as locações
+                    System.out.println("\n[ Listar todas as locações ]");
+                    ListaFuncao.listarLocacao();
                     break;
 
                 case 11:
-                    System.out.println(
-                            "\n[ Locações por período ]"
-                    );
-                    // Chamar função de relatório por período
+                    System.out.println("\n[ Locações por período ]");
+                    ListaFuncao.listarLocacaoPorPeriodo();
                     break;
 
                 case 0:
-                    System.out.println(
-                            "\nEncerrando o sistema..."
-                    );
+                    System.out.println("\nEncerrando o sistema...");
                     break;
 
                 default:
-                    System.out.println(
-                            "\nOpção inválida."
-                    );
+                    System.out.println("\nOpção inválida.");
             }
 
         } while (escolha != 0);
