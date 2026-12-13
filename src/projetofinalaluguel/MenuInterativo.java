@@ -79,10 +79,10 @@ public class MenuInterativo{
             System.out.println("3 - Listar filmes");
             System.out.println("4 - Cadastrar cliente");
             System.out.println("5 - Listar clientes");
-            System.out.println("6 - Simular locação");
-            System.out.println("7 - Cadastrar locação");
-            System.out.println("8 - Buscar locação por filme");
-            System.out.println("9 - Buscar locação por cliente");
+            System.out.println("6 - Simular locacao");
+            System.out.println("7 - Cadastrar locacao");
+            System.out.println("8 - Buscar locacao por filme");
+            System.out.println("9 - Buscar locacao por cliente");
             System.out.println("10 - Listar todas as locações");
             System.out.println("11 - Listar locações por período");
             System.out.println("0 - Sair");
