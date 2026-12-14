@@ -1,1 +1,11 @@
-001;SennaKelele;2016;1;119;comedia;7.99;3.0
+001;Interestelar;2014;10;169;Ficcao Cientifica;12.90;9.5
+002;O Poderoso Chefao;1972;14;175;Drama;10.50;9.8
+003;A Origem;2010;14;148;Acao;11.00;9.2
+004;Cidade de Deus;2002;18;130;Drama;9.90;9.6
+005;O Senhor dos Aneis: A Sociedade do Anel;2001;12;178;Fantasia;13.50;9.4
+006;Toy Story;1995;0;81;Animacao;7.50;8.9
+007;Coringa;2019;16;122;Suspense;11.90;8.8
+008;Matrix;1999;14;136;Ficcao Cientifica;9.50;9.3
+009;O Auto da Compadecida;2000;12;104;Comedia;8.90;9.7
+010;Parasita;2019;16;132;Suspense;12.00;9.1
+011;SennaKelele;2016;1;119;comedia;7.99;3.0
