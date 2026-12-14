@@ -56,11 +56,11 @@ public class CadastrarLocacao {
         LocalDate dataDevolucao = LocalDate.now().plusDays(dias);
 
         System.out.println("\n--- RESUMO DA SIMULACAO ---");
-        System.out.println("Filme:             " + tituloFilme + " (" + codigoFilme + ")");
-        System.out.printf("Valor Diario:      R$ %.2f%n", valorDiaria);
-        System.out.println("Dias:              " + dias);
-        System.out.println("Previsao Devolucao:" + dataDevolucao.format(FORMATO_DATA));
-        System.out.printf("Total Estimado:    R$ %.2f%n", valorTotal);
+        System.out.println("Filme:              " + tituloFilme + " (Cod: " + codigoFilme + ")");
+        System.out.printf("Valor Diario:       R$ %.2f%n", valorDiaria);
+        System.out.println("Dias:               " + dias);
+        System.out.println("Previsao Devolucao: " + dataDevolucao.format(FORMATO_DATA));
+        System.out.printf("Total Estimado:     R$ %.2f%n", valorTotal);
         System.out.println("---------------------------");
     }
 
@@ -72,21 +72,20 @@ public class CadastrarLocacao {
         System.out.print("Digite o codigo do filme: ");
         String codigoFilme = Safely.getLine(read);
 
-        System.out.print("Digite o CPF ou nome do cliente: ");
-        String identificadorCliente = Safely.getLine(read);
+        System.out.print("Digite o codigo do cliente: ");
+        String codigoCliente = Safely.getLine(read);
 
+        // Busca filme pelo codigo (coluna 0 em filmes.txt)
         String linhaFilme = buscarPorColuna(ARQUIVO_FILMES, 0, codigoFilme);
         if (linhaFilme == null) {
-            System.out.println("\nFilme nao encontrado!");
+            System.out.println("\nFilme nao encontrado com o codigo informado!");
             return;
         }
 
-        String linhaCliente = buscarPorColuna(ARQUIVO_CLIENTES, 1, identificadorCliente);
+        // Busca cliente pelo codigo (coluna 0 em clientes.txt)
+        String linhaCliente = buscarPorColuna(ARQUIVO_CLIENTES, 0, codigoCliente);
         if (linhaCliente == null) {
-            linhaCliente = buscarPorColuna(ARQUIVO_CLIENTES, 0, identificadorCliente);
-        }
-        if (linhaCliente == null) {
-            System.out.println("\nCliente nao encontrado!");
+            System.out.println("\nCliente nao encontrado com o codigo informado!");
             return;
         }
 
@@ -102,12 +101,17 @@ public class CadastrarLocacao {
             }
         }
 
-        String cpfCliente = dadosCliente.length >= 2 ? dadosCliente[1].trim() : dadosCliente[0].trim();
-        String tituloFilme = dadosFilme.length >= 2 ? dadosFilme[1].trim() : codigoFilme;
+        String codClienteFormatado = dadosCliente[0].trim();
+        String nomeCliente = dadosCliente.length >= 2 ? dadosCliente[1].trim() : codClienteFormatado;
+        String codFilmeFormatado = dadosFilme[0].trim();
+        String tituloFilme = dadosFilme.length >= 2 ? dadosFilme[1].trim() : codFilmeFormatado;
         String dataFormatada = LocalDate.now().format(FORMATO_DATA);
 
-        String locacao = String.format(Locale.US, "%s;%s;%s;%.2f",
-                cpfCliente,
+        // Padrao: codigoCliente;nomeCliente;codigoFilme;tituloFilme;dd/MM/yyyy;valor
+        String locacao = String.format(Locale.US, "%s;%s;%s;%s;%s;%.2f",
+                codClienteFormatado,
+                nomeCliente,
+                codFilmeFormatado,
                 tituloFilme,
                 dataFormatada,
                 valorLocacao);
@@ -121,10 +125,10 @@ public class CadastrarLocacao {
             System.out.println("\n==================================");
             System.out.println("   LOCACAO CADASTRADA COM SUCESSO!");
             System.out.println("==================================");
-            System.out.println("Cliente (CPF): " + cpfCliente);
-            System.out.println("Filme:         " + tituloFilme + " (" + codigoFilme + ")");
-            System.out.println("Data:          " + dataFormatada);
-            System.out.printf("Valor Total:   R$ %.2f%n", valorLocacao);
+            System.out.println("Cliente:     " + nomeCliente + " (Cod: " + codClienteFormatado + ")");
+            System.out.println("Filme:       " + tituloFilme + " (Cod: " + codFilmeFormatado + ")");
+            System.out.println("Data:        " + dataFormatada);
+            System.out.printf("Valor Total: R$ %.2f%n", valorLocacao);
 
         } catch (IOException e) {
             System.out.println("Erro ao salvar locacao: " + e.getMessage());

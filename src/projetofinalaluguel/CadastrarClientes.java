@@ -21,8 +21,9 @@ public class CadastrarClientes {
         try (BufferedWriter writer = new BufferedWriter(
                 new OutputStreamWriter(new FileOutputStream(CAMINHO_ARQUIVO, true), StandardCharsets.UTF_8))) {
 
-            // Padrao: nome;cpf;idade;telefone;email
-            String linha = String.format("%s;%s;%d;%s;%s",
+            // Padrao: codigo;nome;cpf;idade;telefone;email
+            String linha = String.format("%s;%s;%s;%d;%s;%s",
+                    cliente.codigo,
                     cliente.nome,
                     cliente.cpf,
                     cliente.idade,
