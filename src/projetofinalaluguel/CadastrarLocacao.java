@@ -20,9 +20,51 @@ public class CadastrarLocacao {
     private static final String ARQUIVO_LOCACOES = "locacoes.txt";
     private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    public static void cadastroLocacao() {
-        Scanner read = new Scanner(System.in);
+    public static void simularLocacao(Scanner read) {
+        System.out.println("\n==================================");
+        System.out.println("        SIMULAR LOCACAO");
+        System.out.println("==================================");
 
+        System.out.print("Digite o codigo do filme: ");
+        String codigoFilme = Safely.getLine(read);
+
+        String linhaFilme = buscarPorColuna(ARQUIVO_FILMES, 0, codigoFilme);
+        if (linhaFilme == null) {
+            System.out.println("\nFilme nao encontrado!");
+            return;
+        }
+
+        System.out.print("Quantidade de dias para locacao: ");
+        int dias = Safely.getInt(read);
+        if (dias <= 0) {
+            System.out.println("Quantidade de dias invalida.");
+            return;
+        }
+
+        String[] dadosFilme = linhaFilme.split(";");
+        double valorDiaria = 0.0;
+        if (dadosFilme.length >= 7) {
+            try {
+                valorDiaria = Double.parseDouble(dadosFilme[6].trim().replace(",", "."));
+            } catch (NumberFormatException e) {
+                System.out.println("Aviso: preco do filme invalido no arquivo.");
+            }
+        }
+
+        String tituloFilme = dadosFilme.length >= 2 ? dadosFilme[1].trim() : codigoFilme;
+        double valorTotal = valorDiaria * dias;
+        LocalDate dataDevolucao = LocalDate.now().plusDays(dias);
+
+        System.out.println("\n--- RESUMO DA SIMULACAO ---");
+        System.out.println("Filme:             " + tituloFilme + " (" + codigoFilme + ")");
+        System.out.printf("Valor Diario:      R$ %.2f%n", valorDiaria);
+        System.out.println("Dias:              " + dias);
+        System.out.println("Previsao Devolucao:" + dataDevolucao.format(FORMATO_DATA));
+        System.out.printf("Total Estimado:    R$ %.2f%n", valorTotal);
+        System.out.println("---------------------------");
+    }
+
+    public static void cadastroLocacao(Scanner read) {
         System.out.println("\n==================================");
         System.out.println("       CADASTRAR LOCACAO");
         System.out.println("==================================");
@@ -30,17 +72,15 @@ public class CadastrarLocacao {
         System.out.print("Digite o codigo do filme: ");
         String codigoFilme = Safely.getLine(read);
 
-        System.out.print("Digite o CPF ou codigo do cliente: ");
+        System.out.print("Digite o CPF ou nome do cliente: ");
         String identificadorCliente = Safely.getLine(read);
 
-        // Busca filme pelo codigo (coluna 0 em filmes.txt)
         String linhaFilme = buscarPorColuna(ARQUIVO_FILMES, 0, codigoFilme);
         if (linhaFilme == null) {
             System.out.println("\nFilme nao encontrado!");
             return;
         }
 
-        // Busca cliente pelo CPF (coluna 1, conforme ListaFuncao.listarClientes) ou coluna 0
         String linhaCliente = buscarPorColuna(ARQUIVO_CLIENTES, 1, identificadorCliente);
         if (linhaCliente == null) {
             linhaCliente = buscarPorColuna(ARQUIVO_CLIENTES, 0, identificadorCliente);
@@ -53,7 +93,6 @@ public class CadastrarLocacao {
         String[] dadosFilme = linhaFilme.split(";");
         String[] dadosCliente = linhaCliente.split(";");
 
-        // Em CadastrarFilmes: 0=codigo, 1=titulo, ..., 6=preco
         double valorLocacao = 0.0;
         if (dadosFilme.length >= 7) {
             try {
@@ -63,12 +102,10 @@ public class CadastrarLocacao {
             }
         }
 
-        // Em ListaFuncao.listarClientes: 0=nome, 1=cpf
         String cpfCliente = dadosCliente.length >= 2 ? dadosCliente[1].trim() : dadosCliente[0].trim();
         String tituloFilme = dadosFilme.length >= 2 ? dadosFilme[1].trim() : codigoFilme;
         String dataFormatada = LocalDate.now().format(FORMATO_DATA);
 
-        // Padrao compativel com ListaFuncao: cpf;filme;dd/MM/yyyy;valor
         String locacao = String.format(Locale.US, "%s;%s;%s;%.2f",
                 cpfCliente,
                 tituloFilme,
