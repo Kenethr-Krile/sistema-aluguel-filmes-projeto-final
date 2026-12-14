@@ -37,30 +37,22 @@ public class CadastrarLocacao {
         System.out.print("Quantidade de dias para locacao: ");
         int dias = Safely.getInt(read);
         if (dias <= 0) {
-            System.out.println("Quantidade de dias invalida.");
+            System.out.println("Quantidade de dias invalida. Deve ser maior que zero.");
             return;
         }
 
         String[] dadosFilme = linhaFilme.split(";");
-        double valorDiaria = 0.0;
-        if (dadosFilme.length >= 7) {
-            try {
-                valorDiaria = Double.parseDouble(dadosFilme[6].trim().replace(",", "."));
-            } catch (NumberFormatException e) {
-                System.out.println("Aviso: preco do filme invalido no arquivo.");
-            }
-        }
-
+        double valorDiaria = extrairPreco(dadosFilme);
         String tituloFilme = dadosFilme.length >= 2 ? dadosFilme[1].trim() : codigoFilme;
         double valorTotal = valorDiaria * dias;
         LocalDate dataDevolucao = LocalDate.now().plusDays(dias);
 
         System.out.println("\n--- RESUMO DA SIMULACAO ---");
-        System.out.println("Filme:             " + tituloFilme + " (" + codigoFilme + ")");
-        System.out.printf("Valor Diario:      R$ %.2f%n", valorDiaria);
-        System.out.println("Dias:              " + dias);
-        System.out.println("Previsao Devolucao:" + dataDevolucao.format(FORMATO_DATA));
-        System.out.printf("Total Estimado:    R$ %.2f%n", valorTotal);
+        System.out.println("Filme:              " + tituloFilme + " (Cod: " + codigoFilme + ")");
+        System.out.printf("Valor Diario:       R$ %.2f%n", valorDiaria);
+        System.out.println("Dias:               " + dias);
+        System.out.println("Previsao Devolucao: " + dataDevolucao.format(FORMATO_DATA));
+        System.out.printf("Total Estimado:     R$ %.2f%n", valorTotal);
         System.out.println("---------------------------");
     }
 
@@ -72,45 +64,56 @@ public class CadastrarLocacao {
         System.out.print("Digite o codigo do filme: ");
         String codigoFilme = Safely.getLine(read);
 
-        System.out.print("Digite o CPF ou nome do cliente: ");
-        String identificadorCliente = Safely.getLine(read);
+        System.out.print("Digite o codigo do cliente: ");
+        String codigoCliente = Safely.getLine(read);
 
+        // Busca filme pelo codigo (coluna 0 em filmes.txt)
         String linhaFilme = buscarPorColuna(ARQUIVO_FILMES, 0, codigoFilme);
         if (linhaFilme == null) {
-            System.out.println("\nFilme nao encontrado!");
+            System.out.println("\nFilme nao encontrado com o codigo informado!");
             return;
         }
 
-        String linhaCliente = buscarPorColuna(ARQUIVO_CLIENTES, 1, identificadorCliente);
+        // Busca cliente pelo codigo (coluna 0 em clientes.txt)
+        String linhaCliente = buscarPorColuna(ARQUIVO_CLIENTES, 0, codigoCliente);
         if (linhaCliente == null) {
-            linhaCliente = buscarPorColuna(ARQUIVO_CLIENTES, 0, identificadorCliente);
+            System.out.println("\nCliente nao encontrado com o codigo informado!");
+            return;
         }
-        if (linhaCliente == null) {
-            System.out.println("\nCliente nao encontrado!");
+
+        System.out.print("Por quantos dias o cliente vai alugar o filme? ");
+        int dias = Safely.getInt(read);
+        if (dias <= 0) {
+            System.out.println("\nQuantidade de dias invalida! A locacao deve ter pelo menos 1 dia.");
             return;
         }
 
         String[] dadosFilme = linhaFilme.split(";");
         String[] dadosCliente = linhaCliente.split(";");
 
-        double valorLocacao = 0.0;
-        if (dadosFilme.length >= 7) {
-            try {
-                valorLocacao = Double.parseDouble(dadosFilme[6].trim().replace(",", "."));
-            } catch (NumberFormatException e) {
-                System.out.println("Aviso: preco do filme invalido no arquivo, registrado como 0,00.");
-            }
-        }
+        double valorDiaria = extrairPreco(dadosFilme);
+        double valorTotal = valorDiaria * dias;
 
-        String cpfCliente = dadosCliente.length >= 2 ? dadosCliente[1].trim() : dadosCliente[0].trim();
-        String tituloFilme = dadosFilme.length >= 2 ? dadosFilme[1].trim() : codigoFilme;
-        String dataFormatada = LocalDate.now().format(FORMATO_DATA);
+        String codClienteFormatado = dadosCliente[0].trim();
+        String nomeCliente = dadosCliente.length >= 2 ? dadosCliente[1].trim() : codClienteFormatado;
+        String codFilmeFormatado = dadosFilme[0].trim();
+        String tituloFilme = dadosFilme.length >= 2 ? dadosFilme[1].trim() : codFilmeFormatado;
 
-        String locacao = String.format(Locale.US, "%s;%s;%s;%.2f",
-                cpfCliente,
+        LocalDate hoje = LocalDate.now();
+        LocalDate devolucao = hoje.plusDays(dias);
+        String dataLocacaoStr = hoje.format(FORMATO_DATA);
+        String dataDevolucaoStr = devolucao.format(FORMATO_DATA);
+
+        // Padrao: codigoCliente;nomeCliente;codigoFilme;tituloFilme;dataLocacao;dataDevolucao;dias;valorTotal
+        String locacao = String.format(Locale.US, "%s;%s;%s;%s;%s;%s;%d;%.2f",
+                codClienteFormatado,
+                nomeCliente,
+                codFilmeFormatado,
                 tituloFilme,
-                dataFormatada,
-                valorLocacao);
+                dataLocacaoStr,
+                dataDevolucaoStr,
+                dias,
+                valorTotal);
 
         try (BufferedWriter bw = new BufferedWriter(
                 new OutputStreamWriter(new FileOutputStream(ARQUIVO_LOCACOES, true), StandardCharsets.UTF_8))) {
@@ -121,14 +124,27 @@ public class CadastrarLocacao {
             System.out.println("\n==================================");
             System.out.println("   LOCACAO CADASTRADA COM SUCESSO!");
             System.out.println("==================================");
-            System.out.println("Cliente (CPF): " + cpfCliente);
-            System.out.println("Filme:         " + tituloFilme + " (" + codigoFilme + ")");
-            System.out.println("Data:          " + dataFormatada);
-            System.out.printf("Valor Total:   R$ %.2f%n", valorLocacao);
+            System.out.println("Cliente:         " + nomeCliente + " (Cod: " + codClienteFormatado + ")");
+            System.out.println("Filme:           " + tituloFilme + " (Cod: " + codFilmeFormatado + ")");
+            System.out.println("Data Locacao:    " + dataLocacaoStr);
+            System.out.println("Data Devolucao:  " + dataDevolucaoStr + " (" + dias + " dia(s))");
+            System.out.printf("Valor Diario:    R$ %.2f%n", valorDiaria);
+            System.out.printf("Valor Total:     R$ %.2f%n", valorTotal);
 
         } catch (IOException e) {
             System.out.println("Erro ao salvar locacao: " + e.getMessage());
         }
+    }
+
+    private static double extrairPreco(String[] dadosFilme) {
+        if (dadosFilme.length >= 7) {
+            try {
+                return Double.parseDouble(dadosFilme[6].trim().replace(",", "."));
+            } catch (NumberFormatException e) {
+                System.out.println("Aviso: preco do filme invalido no arquivo, considerado como 0,00.");
+            }
+        }
+        return 0.0;
     }
 
     public static String buscarPorColuna(String arquivo, int coluna, String valorBuscado) {

@@ -133,13 +133,13 @@ public class MenuInterativo {
 
                 case 1:
                     System.out.println("\n[ Cadastrar filme ]");
-                    CadastrarFilmes.cadastrarESalvar();
+                    CadastrarFilmes.cadastrarESalvar(read);
                     
                     break;
 
                 case 2:
                     System.out.println("\n[ Remover filme ]");
-                    RemoverFilmes.removerFilme();
+                    RemoverFilmes.removerFilme(read);
                     break;
 
                 case 3:
@@ -149,7 +149,7 @@ public class MenuInterativo {
 
                 case 4:
                     System.out.println("\n[ Cadastrar cliente ]");
-                    
+                    CadastrarClientes.cadastrarESalvar(read);
                     break;
 
                 case 5:
@@ -183,16 +183,19 @@ public class MenuInterativo {
                     break;
 
                 case 11:
-                    System.out.println("\n[ Locações por período ]");
+                    System.out.println("\n[ Locações por periodo ]");
                     ListaFuncao.listarLocacaoPorPeriodo(read);
                     break;
+                case 12:
+                    System.out.println("\n [ Devolver Locacao ]");
+                    DevolverLocacao.devolverFilme(read);
 
                 case 0:
                     System.out.println("\nEncerrando o sistema...");
                     break;
 
                 default:
-                    System.out.println("\nOpção inválida.");
+                    System.out.println("\nOpção invalida.");
             }
 
         } while (escolha != 0);
