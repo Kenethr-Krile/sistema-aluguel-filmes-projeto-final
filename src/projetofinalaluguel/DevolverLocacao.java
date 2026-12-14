@@ -26,12 +26,6 @@ public class DevolverLocacao {
         System.out.println("        DEVOLVER FILME");
         System.out.println("==================================");
 
-        System.out.print("Digite o codigo do cliente: ");
-        String codCliente = Safely.getLine(read);
-
-        System.out.print("Digite o codigo do filme: ");
-        String codFilme = Safely.getLine(read);
-
         Path arquivo = Paths.get(ARQUIVO_LOCACOES);
         Path temporario = Paths.get(ARQUIVO_TEMP);
 
@@ -39,6 +33,19 @@ public class DevolverLocacao {
             System.out.println("\nNenhuma locacao registrada no sistema.");
             return;
         }
+
+        // 1. Exibe todas as locacoes ativas (ALUGADO) antes de pedir os codigos
+        int pendentes = listarLocacoesAtivas(arquivo);
+        if (pendentes == 0) {
+            System.out.println("\nNao ha nenhum filme pendente de devolucao no momento!");
+            return;
+        }
+
+        System.out.print("\nDigite o codigo do cliente: ");
+        String codCliente = Safely.getLine(read);
+
+        System.out.print("Digite o codigo do filme: ");
+        String codFilme = Safely.getLine(read);
 
         boolean encontrada = false;
         LocalDate hoje = LocalDate.now();
@@ -53,7 +60,6 @@ public class DevolverLocacao {
                 }
 
                 String[] dados = linha.split(";");
-                // Verifica se bate cliente, filme e se ainda nao foi devolvido (coluna 8 opcional)
                 String statusAtual = dados.length >= 9 ? dados[8].trim() : "ALUGADO";
 
                 if (!encontrada
@@ -92,8 +98,8 @@ public class DevolverLocacao {
                     System.out.println("\n==================================");
                     System.out.println("   DEVOLUCAO REGISTRADA!");
                     System.out.println("==================================");
-                    System.out.println("Cliente:          " + dados[1].trim());
-                    System.out.println("Filme:            " + dados[3].trim());
+                    System.out.println("Cliente:          " + dados[1].trim() + " (Cod: " + dados[0].trim() + ")");
+                    System.out.println("Filme:            " + dados[3].trim() + " (Cod: " + dados[2].trim() + ")");
                     System.out.println("Data Devolucao:   " + hoje.format(FORMATO_DATA));
                     if (diasAtraso > 0) {
                         System.out.println("Dias em atraso:   " + diasAtraso + " dia(s)");
@@ -119,10 +125,47 @@ public class DevolverLocacao {
                 Files.move(temporario, arquivo, StandardCopyOption.REPLACE_EXISTING);
             } else {
                 Files.deleteIfExists(temporario);
-                System.out.println("\nNenhuma locacao ativa encontrada para este cliente e filme.");
+                System.out.println("\nNenhuma locacao ativa encontrada para o cliente e filme informados.");
             }
         } catch (IOException e) {
             System.out.println("Erro ao atualizar arquivo de locacoes: " + e.getMessage());
         }
+    }
+
+    private static int listarLocacoesAtivas(Path arquivo) {
+        System.out.println("\n--- LOCACOES PENDENTES DE DEVOLUCAO ---");
+        int contador = 0;
+
+        try (BufferedReader br = Files.newBufferedReader(arquivo, StandardCharsets.UTF_8)) {
+            String linha;
+            while ((linha = br.readLine()) != null) {
+                if (linha.trim().isEmpty()) {
+                    continue;
+                }
+
+                String[] dados = linha.split(";");
+                if (dados.length < 8) {
+                    continue;
+                }
+
+                String status = dados.length >= 9 ? dados[8].trim() : "ALUGADO";
+                if (status.equalsIgnoreCase("ALUGADO")) {
+                    contador++;
+                    System.out.printf("%d. Cliente: %s (Cod: %s) | Filme: %s (Cod: %s) | Prev. Devolucao: %s | Valor: R$ %s%n",
+                            contador,
+                            dados[1].trim(),
+                            dados[0].trim(),
+                            dados[3].trim(),
+                            dados[2].trim(),
+                            dados[5].trim(),
+                            dados[7].trim().replace(".", ","));
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Erro ao listar locacoes pendentes: " + e.getMessage());
+        }
+
+        System.out.println("---------------------------------------");
+        return contador;
     }
 }

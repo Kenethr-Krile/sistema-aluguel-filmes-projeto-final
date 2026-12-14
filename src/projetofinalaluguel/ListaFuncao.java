@@ -18,8 +18,9 @@ public class ListaFuncao {
     }
 
     private static void imprimirBlocoLocacao(int numero, String[] dados) {
+        String status = dados.length >= 9 ? dados[8].trim() : "ALUGADO";
         System.out.println("\n----------------------------------------");
-        System.out.printf("LOCACAO #%d\n", numero);
+        System.out.printf("LOCACAO #%d [%s]\n", numero, status);
         System.out.println("----------------------------------------");
         System.out.printf("Cliente:        %s (Cod: %s)\n", dados[1].trim(), dados[0].trim());
         System.out.printf("Filme:          %s (Cod: %s)\n", dados[3].trim(), dados[2].trim());
@@ -44,7 +45,7 @@ public class ListaFuncao {
                 }
 
                 String[] dados = linha.split(";");
-                if (dados.length != 8) {
+                if (dados.length < 8) {
                     System.out.println("Registro invalido: " + linha);
                     continue;
                 }
@@ -83,7 +84,7 @@ public class ListaFuncao {
                 }
 
                 String[] dados = linha.split(";");
-                if (dados.length != 8) {
+                if (dados.length < 8) {
                     System.out.println("Registro invalido: " + linha);
                     continue;
                 }
@@ -131,7 +132,7 @@ public class ListaFuncao {
                     }
 
                     String[] dados = linha.split(";");
-                    if (dados.length != 8) {
+                    if (dados.length < 8) {
                         System.out.println("Registro invalido: " + linha);
                         continue;
                     }
@@ -245,8 +246,32 @@ public class ListaFuncao {
         }
     }
 
-    public static void listarLocacao() {
-        System.out.println("\n HISTORICO GERAL DE LOCACOES");
+    public static void listarLocacao(Scanner read) {
+        System.out.println("\n--- FILTRO DE LOCACOES ---");
+        System.out.println("1 - Locacoes atuais (Alugadas / Pendentes)");
+        System.out.println("2 - Locacoes devolvidas");
+        System.out.println("3 - Todas (Historico completo)");
+        System.out.print("Escolha uma opcao: ");
+
+        int filtro = Safely.getInt(read);
+
+        String tituloRelatorio;
+        switch (filtro) {
+            case 1:
+                tituloRelatorio = "LOCACOES ATUAIS (EM ABERTO)";
+                break;
+            case 2:
+                tituloRelatorio = "LOCACOES DEVOLVIDAS";
+                break;
+            case 3:
+                tituloRelatorio = "HISTORICO GERAL DE LOCACOES";
+                break;
+            default:
+                System.out.println("\nOpcao invalida! Retornando ao menu...");
+                return;
+        }
+
+        System.out.println("\n " + tituloRelatorio);
 
         try (BufferedReader br = abrirLeitor("locacoes.txt")) {
             String linha;
@@ -258,17 +283,25 @@ public class ListaFuncao {
                 }
 
                 String[] dados = linha.split(";");
-                if (dados.length != 8) {
+                if (dados.length < 8) {
                     System.out.println("Registro invalido: " + linha);
                     continue;
                 }
 
-                contador++;
-                imprimirBlocoLocacao(contador, dados);
+                String status = dados.length >= 9 ? dados[8].trim() : "ALUGADO";
+
+                boolean exibir = (filtro == 1 && status.equalsIgnoreCase("ALUGADO"))
+                        || (filtro == 2 && status.equalsIgnoreCase("DEVOLVIDO"))
+                        || (filtro == 3);
+
+                if (exibir) {
+                    contador++;
+                    imprimirBlocoLocacao(contador, dados);
+                }
             }
 
             System.out.println("\n----------------------------------------");
-            System.out.println("Total de locacoes registradas: " + contador);
+            System.out.println("Total de registros encontrados: " + contador);
             System.out.println("========================================");
 
         } catch (IOException e) {
