@@ -114,6 +114,7 @@ public class MenuInterativo {
             System.out.println("9 - Buscar locacao por cliente");
             System.out.println("10 - Listar todas as locacoes");
             System.out.println("11 - Listar locacoes por periodo");
+            System.out.println("12 - Devolver locacao");
             System.out.println("0 - Sair");
             System.out.println("==============================");
 
@@ -179,7 +180,7 @@ public class MenuInterativo {
 
                 case 10:
                     System.out.println("\n[ Listar todas as locações ]");
-                    ListaFuncao.listarLocacao();
+                    ListaFuncao.listarLocacao(read);
                     break;
 
                 case 11:
@@ -189,6 +190,7 @@ public class MenuInterativo {
                 case 12:
                     System.out.println("\n [ Devolver Locacao ]");
                     DevolverLocacao.devolverFilme(read);
+                    break;
 
                 case 0:
                     System.out.println("\nEncerrando o sistema...");
