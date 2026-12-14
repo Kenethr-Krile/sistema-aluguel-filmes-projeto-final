@@ -133,13 +133,13 @@ public class MenuInterativo {
 
                 case 1:
                     System.out.println("\n[ Cadastrar filme ]");
-                    CadastrarFilmes.cadastrarESalvar();
+                    CadastrarFilmes.cadastrarESalvar(read);
                     
                     break;
 
                 case 2:
                     System.out.println("\n[ Remover filme ]");
-                    RemoverFilmes.removerFilme();
+                    RemoverFilmes.removerFilme(read);
                     break;
 
                 case 3:
@@ -149,7 +149,7 @@ public class MenuInterativo {
 
                 case 4:
                     System.out.println("\n[ Cadastrar cliente ]");
-                    
+                    CadastrarClientes.cadastrarESalvar(read);
                     break;
 
                 case 5:
