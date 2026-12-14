@@ -75,9 +75,12 @@ projetofinalaluguel/
 
 ```bash
 git clone https://github.com/Kenethr-Krile/sistema-aluguel-filmes-projeto-final
-cd SistemaAluguelFilmesProjetoFinal
 ```
-### 2. Executando o sistema
+### 2. Acessando a Pasta.
+```bash
+cd sistema-aluguel-filmes-projeto-final
+```
+### 3. Executando o sistema
 
 Via Terminal (Git Bash / Linux / macOS):
 ```bash
@@ -85,7 +88,7 @@ mkdir -p build/classes
 javac -encoding UTF-8 -d build/classes src/projetofinalaluguel/*.java
 java -cp build/classes projetofinalaluguel.MenuInterativo
 ```
-### 3. Acesso ao Sistema
+### 4. Acesso ao Sistema
 
 O acesso atualmente é feito atraves de um login e senha generico guardados no credenciais.txt, o lado esquerdo é o login e o direito é a senha.
 ```bash
