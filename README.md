@@ -69,14 +69,15 @@ projetofinalaluguel/
 └── locacoes.txt             # Histórico de locações e status
 ```
 
-⚙️ Como Executar
-1. Clonando o repositório
+## Como Executar
+
+### 1. Clonando o repositório
 
 ```bash
 git clone https://github.com/Kenethr-Krile/sistema-aluguel-filmes-projeto-final
 cd SistemaAluguelFilmesProjetoFinal
 ```
-2. Executando o sistema
+### 2. Executando o sistema
 
 Via Terminal (Git Bash / Linux / macOS):
 ```bash
@@ -84,7 +85,7 @@ mkdir -p build/classes
 javac -encoding UTF-8 -d build/classes src/projetofinalaluguel/*.java
 java -cp build/classes projetofinalaluguel.MenuInterativo
 ```
-3. Acesso ao Sistema
+### 3. Acesso ao Sistema
 
 O acesso atualmente é feito atraves de um login e senha generico guardados no credenciais.txt, o lado esquerdo é o login e o direito é a senha.
 ```bash
