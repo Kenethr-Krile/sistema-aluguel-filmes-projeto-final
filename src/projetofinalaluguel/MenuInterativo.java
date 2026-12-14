@@ -159,12 +159,12 @@ public class MenuInterativo {
 
                 case 6:
                     System.out.println("\n[ Simular locação ]");
-                    // Chamar função de simular locação
+                    
                     break;
 
                 case 7:
                     System.out.println("\n[ Cadastrar locação ]");
-                    // Chamar função de cadastrar locação
+                    CadastrarLocacao.cadastroLocacao();
                     break;
 
                 case 8:
