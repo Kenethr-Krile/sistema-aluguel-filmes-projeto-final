@@ -17,14 +17,55 @@ public class ListaFuncao {
                 new InputStreamReader(new FileInputStream(arquivo), StandardCharsets.UTF_8));
     }
 
-    public static void listarLocacaoPorPeriodo() {
-        Scanner read = new Scanner(System.in);
-        String dataInicioStr, dataFimStr;
+    public static void listarLocacaoPorFilme(Scanner read) {
+        System.out.print("Informe o titulo (ou parte do titulo) do filme: ");
+        String filmeBusca = Safely.getLine(read).toLowerCase();
 
-        System.out.printf("Informe a data de inicio da busca: ");
-        dataInicioStr = Safely.getLine(read);
-        System.out.printf("Informe a data de fim da busca: ");
-        dataFimStr = Safely.getLine(read);
+        System.out.println("\n LOCACOES DO FILME: " + filmeBusca.toUpperCase());
+
+        String arquivo = "locacoes.txt";
+
+        try (BufferedReader br = abrirLeitor(arquivo)) {
+            String linha;
+            int contador = 0;
+
+            while ((linha = br.readLine()) != null) {
+                if (linha.trim().isEmpty()) {
+                    continue;
+                }
+
+                String[] dados = linha.split(";");
+                if (dados.length != 4) {
+                    System.out.println("Registro invalido: " + linha);
+                    continue;
+                }
+
+                if (dados[1].trim().toLowerCase().contains(filmeBusca)) {
+                    contador++;
+                    System.out.println("\n----------------------------------------");
+                    System.out.printf("LOCACAO #%d\n", contador);
+                    System.out.println("----------------------------------------");
+                    System.out.printf("CPF Cliente:  %s\n", dados[0].trim());
+                    System.out.printf("Filme:        %s\n", dados[1].trim());
+                    System.out.printf("Data:         %s\n", dados[2].trim());
+                    System.out.printf("Valor Total:  R$ %s\n", dados[3].trim().replace(".", ","));
+                }
+            }
+
+            System.out.println("\n----------------------------------------");
+            System.out.println("Total de locacoes encontradas: " + contador);
+            System.out.println("========================================");
+
+        } catch (IOException e) {
+            System.out.println("Erro ao ler arquivo: " + e.getMessage());
+        }
+    }
+
+    public static void listarLocacaoPorPeriodo(Scanner read) {
+        System.out.print("Informe a data de inicio da busca (DD/MM/AAAA): ");
+        String dataInicioStr = Safely.getLine(read);
+        System.out.print("Informe a data de fim da busca (DD/MM/AAAA): ");
+        String dataFimStr = Safely.getLine(read);
 
         System.out.println("\n RELATORIO DE LOCACOES POR PERIODO (" + dataInicioStr + " a " + dataFimStr + ")");
 
@@ -36,7 +77,6 @@ public class ListaFuncao {
             LocalDate dataFim = LocalDate.parse(dataFimStr, formato);
 
             try (BufferedReader br = abrirLeitor(arquivo)) {
-
                 String linha;
                 int contador = 0;
                 double faturamentoTotal = 0.0;
@@ -47,7 +87,6 @@ public class ListaFuncao {
                     }
 
                     String[] dados = linha.split(";");
-
                     if (dados.length != 4) {
                         System.out.println("Registro invalido: " + linha);
                         continue;
@@ -58,14 +97,12 @@ public class ListaFuncao {
 
                         if (!dataRegistro.isBefore(dataInicio) && !dataRegistro.isAfter(dataFim)) {
                             contador++;
-
                             double valorLocacao = Double.parseDouble(dados[3].trim().replace(",", "."));
                             faturamentoTotal += valorLocacao;
 
                             System.out.println("\n----------------------------------------");
                             System.out.printf("LOCACAO #%d\n", contador);
                             System.out.println("----------------------------------------");
-
                             System.out.printf("CPF Cliente:  %s\n", dados[0].trim());
                             System.out.printf("Filme:        %s\n", dados[1].trim());
                             System.out.printf("Data:         %s\n", dados[2].trim());
@@ -92,13 +129,10 @@ public class ListaFuncao {
     }
 
     public static void listarFilmes() {
-
         System.out.println("\n CATALOGO DE FILMES");
-
         String arquivo = "filmes.txt";
 
         try (BufferedReader br = abrirLeitor(arquivo)) {
-
             String linha;
             int contador = 0;
 
@@ -108,20 +142,15 @@ public class ListaFuncao {
                 }
 
                 String[] dados = linha.split(";");
-
-                // Ordem salva por CadastrarFilmes:
-                // 0: codigo | 1: titulo | 2: ano | 3: classificacao | 4: duracao | 5: genero | 6: preco | 7: nota
                 if (dados.length != 8) {
                     System.out.println("Registro invalido: " + linha);
                     continue;
                 }
 
                 contador++;
-
                 System.out.println("\n----------------------------------------");
                 System.out.printf("FILME #%d\n", contador);
                 System.out.println("----------------------------------------");
-
                 System.out.printf("Codigo:       %s\n", dados[0].trim());
                 System.out.printf("Titulo:       %s\n", dados[1].trim());
                 System.out.printf("Ano:          %s\n", dados[2].trim());
@@ -142,13 +171,10 @@ public class ListaFuncao {
     }
 
     public static void listarClientes() {
-
         System.out.println("\n LISTA DE CLIENTES");
-
         String arquivo = "clientes.txt";
 
         try (BufferedReader br = abrirLeitor(arquivo)) {
-
             String linha;
             int contador = 0;
 
@@ -158,18 +184,15 @@ public class ListaFuncao {
                 }
 
                 String[] dados = linha.split(";");
-
                 if (dados.length != 5) {
                     System.out.println("Registro invalido: " + linha);
                     continue;
                 }
 
                 contador++;
-
                 System.out.println("\n----------------------------------------");
                 System.out.printf("CLIENTE #%d\n", contador);
                 System.out.println("----------------------------------------");
-
                 System.out.printf("Nome:         %s\n", dados[0].trim());
                 System.out.printf("CPF:          %s\n", dados[1].trim());
                 System.out.printf("Idade:        %s anos\n", dados[2].trim());
@@ -186,19 +209,14 @@ public class ListaFuncao {
         }
     }
 
-    public static void listarLocacaoPorCliente() {
-        Scanner read = new Scanner(System.in);
-        String cpfBusca;
-
-        System.out.printf("Informe o CPF do Cliente a ser buscado: ");
-        cpfBusca = Safely.getLine(read);
+    public static void listarLocacaoPorCliente(Scanner read) {
+        System.out.print("Informe o CPF do Cliente a ser buscado: ");
+        String cpfBusca = Safely.getLine(read);
 
         System.out.println("\n LOCACOES DO CLIENTE (CPF: " + cpfBusca + ")");
-
         String arquivo = "locacoes.txt";
 
         try (BufferedReader br = abrirLeitor(arquivo)) {
-
             String linha;
             int contador = 0;
 
@@ -208,7 +226,6 @@ public class ListaFuncao {
                 }
 
                 String[] dados = linha.split(";");
-
                 if (dados.length != 4) {
                     System.out.println("Registro invalido: " + linha);
                     continue;
@@ -216,11 +233,9 @@ public class ListaFuncao {
 
                 if (dados[0].trim().equalsIgnoreCase(cpfBusca)) {
                     contador++;
-
                     System.out.println("\n----------------------------------------");
                     System.out.printf("LOCACAO #%d\n", contador);
                     System.out.println("----------------------------------------");
-
                     System.out.printf("CPF Cliente:  %s\n", dados[0].trim());
                     System.out.printf("Filme:        %s\n", dados[1].trim());
                     System.out.printf("Data:         %s\n", dados[2].trim());
@@ -238,13 +253,10 @@ public class ListaFuncao {
     }
 
     public static void listarLocacao() {
-
         System.out.println("\n HISTORICO GERAL DE LOCACOES");
-
         String arquivo = "locacoes.txt";
 
         try (BufferedReader br = abrirLeitor(arquivo)) {
-
             String linha;
             int contador = 0;
 
@@ -254,18 +266,15 @@ public class ListaFuncao {
                 }
 
                 String[] dados = linha.split(";");
-
                 if (dados.length != 4) {
                     System.out.println("Registro invalido: " + linha);
                     continue;
                 }
 
                 contador++;
-
                 System.out.println("\n----------------------------------------");
                 System.out.printf("LOCACAO #%d\n", contador);
                 System.out.println("----------------------------------------");
-
                 System.out.printf("CPF Cliente:  %s\n", dados[0].trim());
                 System.out.printf("Filme:        %s\n", dados[1].trim());
                 System.out.printf("Data:         %s\n", dados[2].trim());

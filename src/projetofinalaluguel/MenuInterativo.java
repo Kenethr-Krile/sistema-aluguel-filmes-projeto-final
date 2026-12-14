@@ -149,7 +149,7 @@ public class MenuInterativo {
 
                 case 4:
                     System.out.println("\n[ Cadastrar cliente ]");
-                    // Chamar função de cadastrar cliente
+                    
                     break;
 
                 case 5:
@@ -159,22 +159,22 @@ public class MenuInterativo {
 
                 case 6:
                     System.out.println("\n[ Simular locação ]");
-                    
+                    CadastrarLocacao.simularLocacao(read);
                     break;
 
                 case 7:
                     System.out.println("\n[ Cadastrar locação ]");
-                    CadastrarLocacao.cadastroLocacao();
+                    CadastrarLocacao.cadastroLocacao(read);
                     break;
 
                 case 8:
                     System.out.println("\n[ Buscar locação por filme ]");
-                    // Chamar função de busca por filme
+                    ListaFuncao.listarLocacaoPorFilme(read);
                     break;
 
                 case 9:
                     System.out.println("\n[ Buscar locação por cliente ]");
-                    ListaFuncao.listarLocacaoPorCliente();
+                    ListaFuncao.listarLocacaoPorCliente(read);
                     break;
 
                 case 10:
@@ -184,7 +184,7 @@ public class MenuInterativo {
 
                 case 11:
                     System.out.println("\n[ Locações por período ]");
-                    ListaFuncao.listarLocacaoPorPeriodo();
+                    ListaFuncao.listarLocacaoPorPeriodo(read);
                     break;
 
                 case 0:
