@@ -133,7 +133,8 @@ public class MenuInterativo {
 
                 case 1:
                     System.out.println("\n[ Cadastrar filme ]");
-                    // Chamar função de cadastrar filme
+                    CadastrarFilmes.cadastrarESalvar();
+                    
                     break;
 
                 case 2:
