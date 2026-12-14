@@ -5,6 +5,30 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public static void inicializarArquivos() {
+    String[] arquivos = {"clientes.txt", "filmes.txt", "locacoes.txt", "credenciais.txt"};
+
+    for (String nomeArquivo : arquivos) {
+        File arquivo = new File(nomeArquivo);
+        try {
+            if (!arquivo.exists()) {
+                arquivo.createNewFile();
+                // Se criou o credenciais.txt do zero, adiciona um usuário padrão
+                if (nomeArquivo.equals("credenciais.txt")) {
+                    try (FileWriter writer = new FileWriter(arquivo)) {
+                        writer.write("admin;1234\n"); // Ajuste o separador (; ou ,) conforme o seu padrão atual
+                    }
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Erro ao inicializar o arquivo " + nomeArquivo + ": " + e.getMessage());
+        }
+    }
+}
 
 public class ArquivoFuncao {
 
