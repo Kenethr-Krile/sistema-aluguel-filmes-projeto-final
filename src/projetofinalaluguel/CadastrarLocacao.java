@@ -23,7 +23,7 @@ public class CadastrarLocacao {
     private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private static boolean filmeJaEstaAlugado(String codigoFilme) {
-        if (!java.nio.file.Files.exists(java.nio.file.Paths.get(ARQUIVO_LOCACOES))) {
+        if (!Files.exists(Paths.get(ARQUIVO_LOCACOES))) {
             return false;
         }
 
@@ -53,7 +53,7 @@ public class CadastrarLocacao {
 
         return false;
     }
-    
+
     public static void simularLocacao(Scanner read) {
         System.out.println("\n==================================");
         System.out.println("        SIMULAR LOCACAO");
@@ -164,8 +164,24 @@ public class CadastrarLocacao {
         String dataLocacaoStr = hoje.format(FORMATO_DATA);
         String dataDevolucaoStr = devolucao.format(FORMATO_DATA);
 
-        // Padrao: codigoCliente;nomeCliente;codigoFilme;tituloFilme;dataLocacao;dataDevolucao;dias;valorTotal
-        String locacao = String.format(Locale.US, "%s;%s;%s;%s;%s;%s;%d;%.2f",
+        // 4. Exibe o resumo para o usuario conferir os valores antes de confirmar
+        System.out.println("\n==================================");
+        System.out.println("        RESUMO DA LOCACAO");
+        System.out.println("==================================");
+        System.out.println("Cliente:         " + nomeCliente + " (Cod: " + codClienteFormatado + ")");
+        System.out.println("Filme:           " + tituloFilme + " (Cod: " + codFilmeFormatado + ")");
+        System.out.println("Data Locacao:    " + dataLocacaoStr);
+        System.out.println("Data Devolucao:  " + dataDevolucaoStr + " (" + dias + " dia(s))");
+        System.out.printf("Valor Diario:    R$ %.2f%n", valorDiaria);
+        System.out.printf("Valor Total:     R$ %.2f%n", valorTotal);
+
+        // 5. Pede confirmacao antes de gravar no arquivo
+        if (!Confirmacao.confirmarAcao(read, "CONFIRMAR LOCACAO", "Deseja registrar esta locacao?")) {
+            return;
+        }
+
+        // Padrao (9 colunas): codigoCliente;nomeCliente;codigoFilme;tituloFilme;dataLocacao;dataDevolucao;dias;valorTotal;status
+        String locacao = String.format(Locale.US, "%s;%s;%s;%s;%s;%s;%d;%.2f;ALUGADO",
                 codClienteFormatado,
                 nomeCliente,
                 codFilmeFormatado,
@@ -184,12 +200,6 @@ public class CadastrarLocacao {
             System.out.println("\n==================================");
             System.out.println("   LOCACAO CADASTRADA COM SUCESSO!");
             System.out.println("==================================");
-            System.out.println("Cliente:         " + nomeCliente + " (Cod: " + codClienteFormatado + ")");
-            System.out.println("Filme:           " + tituloFilme + " (Cod: " + codFilmeFormatado + ")");
-            System.out.println("Data Locacao:    " + dataLocacaoStr);
-            System.out.println("Data Devolucao:  " + dataDevolucaoStr + " (" + dias + " dia(s))");
-            System.out.printf("Valor Diario:    R$ %.2f%n", valorDiaria);
-            System.out.printf("Valor Total:     R$ %.2f%n", valorTotal);
 
         } catch (IOException e) {
             System.out.println("Erro ao salvar locacao: " + e.getMessage());

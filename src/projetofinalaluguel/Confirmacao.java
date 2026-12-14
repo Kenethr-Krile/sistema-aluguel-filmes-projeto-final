@@ -32,4 +32,32 @@ public class Confirmacao {
             return false;
         }
     }
+
+    public static boolean confirmarAcao(Scanner read, String titulo, String pergunta) {
+
+        System.out.println("\n====================================");
+        System.out.println("         " + titulo);
+        System.out.println("====================================");
+
+        System.out.println(pergunta);
+        System.out.println("------------------------------------");
+        System.out.println("1 - Sim, confirmar");
+        System.out.println("2 - Nao, cancelar");
+        System.out.print("Escolha uma opcao: ");
+
+        String opcao = Safely.getLine(read);
+
+        if (opcao.equals("1")) {
+            System.out.println("\nOperacao confirmada!");
+            return true;
+
+        } else if (opcao.equals("2")) {
+            System.out.println("\nOperacao cancelada!");
+            return false;
+
+        } else {
+            System.out.println("\nOpcao invalida. Operacao cancelada!");
+            return false;
+        }
+    }
 }
