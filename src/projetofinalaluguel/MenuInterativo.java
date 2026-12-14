@@ -183,16 +183,19 @@ public class MenuInterativo {
                     break;
 
                 case 11:
-                    System.out.println("\n[ Locações por período ]");
+                    System.out.println("\n[ Locações por periodo ]");
                     ListaFuncao.listarLocacaoPorPeriodo(read);
                     break;
+                case 12:
+                    System.out.println("\n [ Devolver Locacao ]");
+                    DevolverLocacao.devolverFilme(read);
 
                 case 0:
                     System.out.println("\nEncerrando o sistema...");
                     break;
 
                 default:
-                    System.out.println("\nOpção inválida.");
+                    System.out.println("\nOpção invalida.");
             }
 
         } while (escolha != 0);

@@ -21,10 +21,11 @@ public class ListaFuncao {
         System.out.println("\n----------------------------------------");
         System.out.printf("LOCACAO #%d\n", numero);
         System.out.println("----------------------------------------");
-        System.out.printf("Cliente:      %s (Cod: %s)\n", dados[1].trim(), dados[0].trim());
-        System.out.printf("Filme:        %s (Cod: %s)\n", dados[3].trim(), dados[2].trim());
-        System.out.printf("Data:         %s\n", dados[4].trim());
-        System.out.printf("Valor Total:  R$ %s\n", dados[5].trim().replace(".", ","));
+        System.out.printf("Cliente:        %s (Cod: %s)\n", dados[1].trim(), dados[0].trim());
+        System.out.printf("Filme:          %s (Cod: %s)\n", dados[3].trim(), dados[2].trim());
+        System.out.printf("Data Locacao:   %s\n", dados[4].trim());
+        System.out.printf("Data Devolucao: %s (%s dia(s))\n", dados[5].trim(), dados[6].trim());
+        System.out.printf("Valor Total:    R$ %s\n", dados[7].trim().replace(".", ","));
     }
 
     public static void listarLocacaoPorFilme(Scanner read) {
@@ -43,7 +44,7 @@ public class ListaFuncao {
                 }
 
                 String[] dados = linha.split(";");
-                if (dados.length != 6) {
+                if (dados.length != 8) {
                     System.out.println("Registro invalido: " + linha);
                     continue;
                 }
@@ -82,7 +83,7 @@ public class ListaFuncao {
                 }
 
                 String[] dados = linha.split(";");
-                if (dados.length != 6) {
+                if (dados.length != 8) {
                     System.out.println("Registro invalido: " + linha);
                     continue;
                 }
@@ -130,7 +131,7 @@ public class ListaFuncao {
                     }
 
                     String[] dados = linha.split(";");
-                    if (dados.length != 6) {
+                    if (dados.length != 8) {
                         System.out.println("Registro invalido: " + linha);
                         continue;
                     }
@@ -140,7 +141,7 @@ public class ListaFuncao {
 
                         if (!dataRegistro.isBefore(dataInicio) && !dataRegistro.isAfter(dataFim)) {
                             contador++;
-                            double valorLocacao = Double.parseDouble(dados[5].trim().replace(",", "."));
+                            double valorLocacao = Double.parseDouble(dados[7].trim().replace(",", "."));
                             faturamentoTotal += valorLocacao;
                             imprimirBlocoLocacao(contador, dados);
                         }
@@ -257,7 +258,7 @@ public class ListaFuncao {
                 }
 
                 String[] dados = linha.split(";");
-                if (dados.length != 6) {
+                if (dados.length != 8) {
                     System.out.println("Registro invalido: " + linha);
                     continue;
                 }
